@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>僵王博士战制作复盘 · nagi</title>
+  <meta name="description" content="从真实版本与画面对照，拆解音乐时序、角色状态、局部修订与制作 Skill 的沉淀。">
+  <meta property="og:title" content="《僵王博士战》制作复盘 · nagi">
+  <meta property="og:description" content="创作判断如何变成 AI 代码修订：真实前后对照、检查依据与 Skill 回流。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://namgnal.github.io/video-portfolio/retrospective.html">
+  <meta property="og:image" content="https://namgnal.github.io/video-portfolio/assets/boss-after.webp">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./retrospective.css">
+  <script src="./retrospective.js" defer></script>
+</head>
+<body class="review-page">
+<a class="skip-link" href="#review-main">跳到复盘正文</a>
+<header class="site-header"><div class="nav-shell">
+  <a class="brand" href="./" aria-label="返回完整作品集"><span class="brand-mark" aria-hidden="true">n</span><span>nagi <small>/ namgnal</small></span></a>
+  <nav aria-label="作品集导航"><a href="./#works">全部作品</a><a href="./#case-study">制作过程</a><a href="./#workflow">工作流</a></nav>
+  <span class="preview-label">技术复盘</span>
+</div></header>
+<main id="review-main" class="wrap review-shell">
+  <header class="review-hero">
+    <p class="eyebrow">真实项目 · 创作判断与代码迭代</p>
+    <h1>《僵王博士战》制作复盘</h1>
+    <p class="review-deck">音乐换了段，角色为什么不能重来？<br>从三个具体问题，看创作理解怎样进入代码与工作流。</p>
+    <p class="review-byline">nagi / namgnal · 2026.12.04 整理 · 依据既有制作与验收记录</p>
+    <div class="review-actions"><a class="button primary" href="./#case-study">观看完整作品与制作过程</a><a class="button quiet" href="#ending">先看真实修改对照</a></div>
+    <p class="review-context">这是一条 115.5 秒的代码驱动音乐视频：植物随声部加入，在屋顶经历受挫、鼓励、反击，最后领奖。我主导创意、编排和审片，用自然语言引导 Codex 生成、修改 Python / FFmpeg 代码，独立推进到公开发布。</p>
+  </header>
+  <div class="review-layout">
+    <aside class="review-toc"><nav aria-label="复盘目录"><span>阅读这篇复盘</span><a href="#intent">从创作目标开始</a><a href="#continuity">音乐与角色的不同时间</a><a href="#ending">一次收尾修订的前后</a><a href="#verification">修复与保护同时检查</a><a href="#skill-learning">怎样沉淀成 Skill</a><a href="#further">继续看作品与方法</a></nav></aside>
+    <article class="review-article">
+      <section id="intent">
+        <h2>先讲清作品要怎样成立</h2>
+        <p>最初的目标并不是把音符和角色摆在一起。观众需要听见声部的层次，也要看懂砸瓜之后为什么停顿、向日葵为什么鼓励，以及全队为什么在高潮一起反击。我的反馈始终围绕这些关系，而不是只要求“再热血一点”。</p>
+        <blockquote>砸瓜之后留出情绪停顿，再让向日葵鼓励大家、带出反击；保留后续精彩乐段。领奖时所有声部和音符都收住，其余已认可的部分保持。</blockquote>
+        <p class="review-caption">根据实际制作记录归纳的需求，非原始对话逐字引用。停顿、反击和收尾在不同轮次逐步确定。</p>
+        <p>这类要求要继续落到对象、动作、时序和结果上：谁暂时停止，谁先回应，音乐从哪里接续，什么已经结束，哪些内容不能因本轮修改而改变。AI 将其实现为事件、状态和合成代码；我结合有声小样判断效果，提出下一轮具体修改并决定采用。</p>
+      </section>
+      <section id="continuity">
+        <h2>音乐可以回到前段，角色的经历要接得上</h2>
+        <p>反击需要在熟悉的高潮上发生，但演出还要保留后面完整的音乐发展。直接重排音频后，一个容易忽略的问题出现了：如果角色的在场状态也完全跟着音乐源位置走，剪辑回跳就可能让演员重新待场、重新种植，动作相位也会跳回去。</p>
+        <p>我的判断是：音乐素材的位置改变，并不代表舞台上的故事重新发生。由此推动实现把几种关系分开管理。</p>
+        <dl class="review-clocks">
+          <div><dt>成片时间</dt><dd>观众正在看到哪一刻；剧情事件、字幕与剪辑在这里安排。</dd></div>
+          <div><dt>音乐源时间</dt><dd>当前采用原音源的哪一段；音符、起音和声部响应据此对应。</dd></div>
+          <div><dt>角色状态与动作</dt><dd>演员是否已经入场、是否仍在演奏、如何接续动作与退场，保持自身的连续性。</dd></div>
+        </dl>
+        <p>在 V07 的实现中，时间映射、在场判断和动作相位分别处理。换段后演员保持在场，待机动作接着采用片段的相位继续，真实击奏仍由当前音序驱动；每位在自己的退场点逐渐停稳。</p>
+        <div class="review-link-row"><a href="./#time-code">查看 V07 时间映射代码</a><a href="./media/boss_at_45.mp4">观看发布版 00:45–01:05 换段片段</a></div>
+        <p>这里的验收也不能只看某一帧“角色还在”。我需要看换段前后的连续窗口：角色是否突变，音符与声音是否仍对应，退场是否破坏已成立的节奏。技术同步提供依据，实际视听仍决定是否采用。</p>
+      </section>
+      <section id="ending">
+        <h2>领奖已经开始，最后一行为什么还在演奏？</h2>
+        <p>V13 的奖杯运动、音效和结束方式已被采用，但我继续指出：最后一行底鼓也应退场，清空音符，让画面集中到领奖。这个反馈看似只是收尾细节，背后却是旧规则与新目标的冲突。</p>
+        <div class="review-comparison">
+          <figure><img src="./assets/boss-before.webp" alt="V13在110.2秒，奖杯已居中，但底鼓行仍亮着并留有圆形音符" width="1920" height="1080" loading="lazy"><figcaption><strong>V13 · 修改前</strong>领奖已经出现，底鼓行仍亮，圆形音符残留。</figcaption></figure>
+          <figure><img src="./assets/boss-after.webp" alt="V14在110.2秒，奖杯前景保持，底鼓行收奏变暗，残留音符消失" width="1920" height="1080" loading="lazy"><figcaption><strong>V14 · 采用版本</strong>底鼓行完成收奏，音符清空，领奖前景保持。</figcaption></figure>
+        </div>
+        <details class="review-details"><summary>放大查看同一时刻的最后两行</summary><div class="review-comparison review-crops"><figure><img src="./assets/boss-before-detail.webp" alt="V13同帧下部裁切，底鼓仍有演奏响应" width="1920" height="230" loading="lazy"><figcaption>修改前 · 原画面下部裁切</figcaption></figure><figure><img src="./assets/boss-after-detail.webp" alt="V14同帧下部裁切，底鼓已退场且无音符" width="1920" height="230" loading="lazy"><figcaption>修改后 · 相同裁切范围</figcaption></figure></div></details>
+        <p class="review-caption">两图均为历史完整成片在 110.2 秒的真实编码帧。本次复盘抽取同一时刻对照，没有重新制作旧版本；图下裁切用于看清末行。</p>
+        <h3>先找到规则为什么失效</h3>
+        <p>协作核查后确认，旧收尾为接回开头鼓点，在底鼓的参与状态与音符透明度逻辑中保持了常开。新增领奖闭幕后，这个循环例外就不再适用。只在画面上盖暗色，既不能让音符真正退出，也不能解释动作应该怎样结束。</p>
+        <h3>把修订限定到真正需要改变的部分</h3>
+        <p>V14 在最后一次鼓点之后，用同一退场包络处理末行状态、音符响应和角色减速。底鼓行由原渲染器局部重绘，在奖杯前景合成之前替换，保持花盆、角色和领奖光效之间的关系。修改目标达成后，停止扩展其余已认可内容。</p>
+        <details class="review-details" id="ending-code"><summary>实际代码节选：状态、透明度与完成条件</summary><p>来自 V14 的 finish_kick.py。省略了文件组织与合成部分；这些时间常量只对应本版作品。</p><pre><code>RETIRE = 108.5
+RELEASE = .75
+DONE = RETIRE + RELEASE
+
+def gain(t):
+    return 1 - R.smooth((t - RETIRE) / RELEASE)
+
+# retired_patch 内：只覆盖最后底鼓行的状态与透明度。
+film.membership = lambda r, mt: g if r == 5 else membership(r, mt)
+film.note_opacity = lambda r, mt: g if r == 5 else opacity(r, mt)
+
+# 退场完成时，还要检查状态和响应确实归零。
+if t &gt;= DONE:
+    assert film.membership(5, F.clock(s)) == 0 and F.row_gain(5, F.clock(s)) == 0
+    assert not F.visible(5, F.clock(s))</code></pre><p class="review-caption">代码为原实现节选，排版与解释性注释经过整理；AI 按反馈实现，我负责创作要求、方案判断和采用确认。</p></details>
+        <div class="review-video-grid">
+          <figure><video controls playsinline preload="metadata" poster="./assets/boss_v13.jpg" aria-label="播放V13无鼠标领奖过程片段"><source src="./media/boss_v13.mp4" type="video/mp4">当前浏览器不支持视频。</video><figcaption>V13 · 15.5 秒真实过程片段</figcaption><a class="review-video-fallback" href="./media/boss_v13.mp4">单独打开视频</a></figure>
+          <figure><video controls playsinline preload="metadata" poster="./assets/boss_v14.jpg" aria-label="播放V14全员收奏最终修订片段"><source src="./media/boss_v14.mp4" type="video/mp4">当前浏览器不支持视频。</video><figcaption>V14 · 10.5 秒最终修订片段</figcaption><a class="review-video-fallback" href="./media/boss_v14.mp4">单独打开视频</a></figure>
+        </div>
+        <p class="review-caption">两个过程视频的起点和时长不同；同刻比较请看上方 110.2 秒画面。播放器保留各自完整片段，可听看动作与声音的衔接。</p>
+      </section>
+      <section id="verification">
+        <h2>“改好了”，还包括“没有改坏什么”</h2>
+        <p>我的要求同时包含新增效果和保护范围。把目标变成可检查的条件，能够避免修一个细节时，声音、字幕、前景或已认可片段又发生无关变化。</p>
+        <div class="review-checks" role="table" aria-label="V14历史交付检查">
+          <div role="row"><strong role="rowheader">末行确实结束</strong><span role="cell">退场后无音符响应，角色减速停稳；结合尾段画面检查。</span></div>
+          <div role="row"><strong role="rowheader">前段没有重做</strong><span role="cell">前 6500 帧编码数据与 V13 一致。</span></div>
+          <div role="row"><strong role="rowheader">声音与文字保持</strong><span role="cell">整条 AAC 音轨、字幕文件与 V13 一致。</span></div>
+          <div role="row"><strong role="rowheader">最终文件可交付</strong><span role="cell">115.5 秒、6930 帧，完整解码通过；最终采用并发布。</span></div>
+        </div>
+        <p class="review-caption">数值与一致性结论来自 V14 当时的交付检查记录。本次整理未重跑原工程；画面对照为本次从两版原文件提取。</p>
+        <p>判断生成作品时，我会区分三个问题：实现是否满足明确约束，产物是否出现可观察的缺陷，表达是否达到创作意图。前两项可以用状态、对照和检查记录支撑；节奏、情绪和注意力是否合适，仍要结合连续视听。不能用“文件能播放”替代作品判断，也不能用一个好看的画面代替全过程检查。</p>
+      </section>
+      <section id="skill-learning">
+        <h2>沉淀进 Skill 的，是判断方法和适用条件</h2>
+        <p>作品确认后，我推动把有效方案和失败原因回写到 pvz-music-video Skill。2026 年 11 月 20 日的维护记录保留了这次回流：剧情因果与持久状态、音乐回应、共用格位、局部修改保护，以及循环演出和领奖闭幕的区别。</p>
+        <div class="review-learning">
+          <article><h3>从“角色回跳”到状态分离</h3><p>源音乐剪辑、舞台参与状态和动作相位分别处理；剧情实体被消耗或破坏后，结果持续生效。</p><small>适用：存在剪辑换段、剧情事件或角色状态改变时。</small></article>
+          <article><h3>从“末鼓常亮”到先判断结束方式</h3><p>循环版可以为接环保留尾部设计；新增领奖后，先重新判断最后声部怎样退出、焦点怎样交接。</p><small>适用：作品从循环改为闭幕，或收尾目标发生变化时。</small></article>
+          <article><h3>从“局部返修”到保护采用成果</h3><p>记录采用版本、修改对象与时段，列出必须保留的声音、字幕和画面关系，检查本轮实际影响范围。</p><small>适用：已有部分认可，只需要修订特定问题时。</small></article>
+        </div>
+        <p>Skill 的入口按问题引导读取音乐、场景、叙事和交付规则；逐曲案例保留具体演员、秒数和取舍。下一首只做音乐拆解时，不会因为这次有僵王和奖杯，就强制复用同一种剧情。新题材仍通过关键有声小样检验这些规则是否适用。</p>
+        <div class="review-link-row"><a href="./#workflow">查看完整五阶段工作流</a><a href="./#skill-sources">查看已有 Skill 原文节选</a><a href="./#transfer">查看任务与评价示例</a></div>
+      </section>
+      <section id="further" class="review-further">
+        <h2>继续看作品与方法</h2>
+        <p>这类判断也延伸到其他创作中。《下一条，真的合你胃口吗？》把推荐机制变成知识动画：候选身份要稳定，未展示不等于不喜欢，给出探索机会不意味着反馈必然成功。旁白、画面和状态共同承担解释，最后再检查成片是否兑现了人物最初的目标。</p>
+        <div class="review-link-row"><a href="./media/recommendation.mp4">观看完整知识动画</a><a href="./#works">返回全部创作形式</a></div>
+        <div class="review-method-links">
+          <a href="https://github.com/namgnal/research-reproducer" target="_blank" rel="noopener noreferrer"><strong>Research Reproducer</strong><span>把研究主张变成分项条件与证据，保留“指标改善但条件未过”的对照。</span></a>
+          <a href="https://github.com/namgnal/frontend-ui-kit" target="_blank" rel="noopener noreferrer"><strong>Frontend UI Kit</strong><span>公开 Skill、实现和交互验证，检查状态、反馈、失败恢复与阅读保持。</span></a>
+        </div>
+        <p class="review-caption">以上为独立开源工具与方法分享。本文基于个人作品整理，完整作品、其他探索及生成式 AI 视频仍保留在作品集。</p>
+      </section>
+    </article>
+  </div>
+  <section class="review-closing"><div><p class="eyebrow">nagi / namgnal</p><h2>作品、过程与持续探索</h2><p>抖音和B站记录公开视频，GitHub保留工具与方法。</p></div><div class="review-accounts">
+    <a href="https://www.douyin.com/user/MS4wLjABAAAAqrJq5i3zcr-tMymV7CeEuMNoBkesdMxlMdYksan_xvAfAX1heOtn-0KQqEkgxeaC" target="_blank" rel="noopener noreferrer">抖音主页</a>
+    <a href="https://space.bilibili.com/3747586018118025/" target="_blank" rel="noopener noreferrer">B站主页</a>
+    <a href="https://github.com/namgnal" target="_blank" rel="noopener noreferrer">GitHub主页</a>
+    <a href="./">完整作品集</a>
+  </div></section>
+</main>
+<footer class="wrap"><p>原曲与游戏形象来自既有作品。本文展示本人策划、编排、AI 编码协作与迭代判断。</p></footer>
+</body>
+</html>

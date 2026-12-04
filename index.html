@@ -7,7 +7,8 @@
   <meta property="og:title" content="nagi · 视频创作与 Vibe Coding"><meta property="og:description" content="音乐可视化、程序动画与生成式 AI 视频。查看代表作、真实制作过程和可复用工作流。"><meta property="og:type" content="website">
   <meta property="og:url" content="https://namgnal.github.io/video-portfolio/"><meta property="og:image" content="https://namgnal.github.io/video-portfolio/assets/boss.jpg">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./retrospective.css">
+  <script src="./app.js?v=review-20261204" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#works">跳到作品</a>
@@ -23,7 +24,7 @@
       <h1 id="hero-title">让声音有形，<br>让故事可见。</h1>
       <p class="hero-intro">我把视频创意拆成素材、动作、时序与验收要求，<br class="desktop-break">用自然语言驱动 AI 编码，独立完成作品。<br>在持续制作中，将有效的创作判断沉淀为工作流与 Skill。</p>
       <div class="hero-actions"><a class="button primary" href="#works">浏览作品</a><a class="button quiet" href="#case-study">任务与制作过程</a></div>
-      <div class="account-block"><span>我的视频账号</span><div class="account-links" data-accounts></div></div>
+      <div class="account-block"><span>我的创作账号</span><div class="account-links" data-accounts></div></div>
     </div>
     <div class="hero-screen">
       <button class="hero-feature" type="button" data-work="boss" aria-label="播放代表作僵王博士战">
@@ -47,6 +48,10 @@
       <div class="task-brief"><span class="case-label">TASK · 真实创作任务</span><h3>把一首游戏 BGM，做成有声部层次、有剧情推进的屋顶决战。</h3><p>基于既有《Brainiac Maniac》音乐，让植物对应不同声部并逐层进入；用砸瓜、受挫、鼓励、反击和领奖，把音乐结构组织成可观看的演出。</p><dl><dt>我主导的部分</dt><dd>创意、场景与表演编排，素材和时序组织，审片判断与修改决策；用自然语言引导 Codex 生成、修改 Python / FFmpeg 制作代码，独立推进至成片和发布。</dd><dt>编码协作</dt><dd>通过 Codex 将要求落为 Python 事件处理、程序动画和 FFmpeg 合成代码；我结合小样定位问题，明确修改范围并检查结果。</dd><dt>最终产物</dt><dd>115.5 秒 · 1080p / 60fps · 已发布逐层 V14 定稿；上方数据为同一作品的双平台反馈。</dd></dl></div>
       <div class="case-delivery"><button class="poster-button" data-work="boss" aria-label="播放僵王博士战发布定稿"><img src="./assets/boss.jpg" alt="僵王博士战植物乐队与逐层声部的最终视频画面" loading="lazy"><span class="small-play" aria-hidden="true"></span><span class="duration">1:56</span></button><h3>产物 · 已发布完整成片</h3><p>先看结果，再看我怎样把具体的创作判断转成代码修改。</p><div class="card-actions"><button class="detail-button" data-work="boss">播放发布定稿</button><a href="https://www.douyin.com/video/7710232018985962787" target="_blank" rel="noopener noreferrer">抖音原视频</a><a href="https://www.bilibili.com/video/BV1RZyWzdE6Z/" target="_blank" rel="noopener noreferrer">B站原视频</a></div></div>
     </div>
+    <aside class="review-entry" aria-labelledby="review-entry-title">
+      <div><p class="eyebrow">新增 · 技术复盘</p><h3 id="review-entry-title">音乐换了段，角色为什么不能重来？</h3><p>从真实制作问题出发，展开讲清时序与状态判断、最后一行的修订对照，以及经验怎样进入 Skill。</p></div>
+      <a class="review-read" href="./retrospective.html">阅读完整技术复盘<span>含同一时刻的 V13 / V14 对照</span></a>
+    </aside>
     <div class="case-route"><a href="#method">创作判断与技术实现 ↓</a><a href="#workflow">已沉淀的制作 Skill ↓</a><a href="#transfer">任务与评价示例 ↓</a></div>
     <details class="task-evidence"><summary>展开任务拆解与素材组织 <span>我如何把创意描述成可执行的要求</span></summary><div class="task-evidence-grid"><div><span class="case-label">自然语言任务说明 · 按实际过程整理</span><p class="task-example">让植物乐队随着不同声部逐层入场。砸瓜后先留出情绪停顿，再让向日葵鼓励大家、带出反击；字幕要像角色在自然说话。最后直接呈现领奖，不加入鼠标操作，所有声部和音符都应收住。</p><p>我把场景、动作因果、音乐进入和收尾分别提出要求，再通过小样检查，继续修订。</p></div><div><span class="case-label">输入与约束</span><dl><dt>音乐与事件</dt><dd>既有曲目、声部与起音信息，编排进入、剧情停顿和结尾。</dd><dt>视觉与声音素材</dt><dd>植物与场景、游戏原生动作、奖杯及音效；按角色和用途组织。</dd><dt>实现与交付</dt><dd>代码、事件时间线、字幕、小样、完整视频及检查记录；保留已认可部分，只修改出现问题的环节。</dd></dl></div></div></details>
 

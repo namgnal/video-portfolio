@@ -3,6 +3,7 @@ const $ = (selector) => document.querySelector(selector);
 let catalog, activeFilter = '精选', previousFocus, requestedStart = 0;
 const dialog = $('#player-dialog'), video = $('#video-player');
 const icons = {
+  github: '<svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>',
   douyin: '<svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h3c.3 2.3 1.5 3.7 4 4v3a8 8 0 0 1-4-1.2V16a6 6 0 1 1-6-6h1v3h-1a3 3 0 1 0 3 3V3z"/></svg>',
   bili: '<svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 2 4 4h4l4-4 1.5 1.5L17 6h3a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h3L4.5 3.5 6 2zm-2 7v10h16V9H4zm3 3h2v4H7v-4zm8 0h2v4h-2v-4z"/></svg>'
 };
@@ -57,12 +58,12 @@ document.addEventListener('click',e=>{
   const filter=e.target.closest('[data-filter]');if(filter){activeFilter=filter.dataset.filter;renderWorks();}
 });
 async function init(){
-  const response=await fetch('./catalog.json');if(!response.ok)throw new Error(`Catalog: ${response.status}`);
+  const response=await fetch('./catalog.json?v=review-20261204');if(!response.ok)throw new Error(`Catalog: ${response.status}`);
   catalog=await response.json();
   $('#case-code').textContent=catalog.caseCode;
   $('#grass-case-code').textContent=catalog.grassCaseCode;
   revealEvidence(location.hash);
-  document.querySelectorAll('[data-accounts]').forEach(el=>{el.innerHTML=catalog.accounts.map(a=>`<a class="account-link" href="${escapeHTML(a.url)}" target="_blank" rel="noopener noreferrer">${a.platform==='抖音'?icons.douyin:icons.bili}<span>${a.platform==='哔哩哔哩'?'B站':a.platform}主页</span><span class="nickname">${escapeHTML(a.nickname)}</span></a>`).join('');});
+  document.querySelectorAll('[data-accounts]').forEach(el=>{el.innerHTML=catalog.accounts.map(a=>`<a class="account-link" href="${escapeHTML(a.url)}" target="_blank" rel="noopener noreferrer">${a.platform==='抖音'?icons.douyin:a.platform==='GitHub'?icons.github:icons.bili}<span>${a.platform==='哔哩哔哩'?'B站':a.platform}主页</span><span class="nickname">${escapeHTML(a.nickname)}</span></a>`).join('');});
   renderWorks();$('#ai-grid').innerHTML=catalog.items.filter(i=>i.kind==='ai').map(card).join('');
   $('#archive-links').innerHTML=catalog.archive.map(w=>`<div class="archive-item"><p>${escapeHTML(w.title)}</p>${w.links.map(l=>linkMarkup(l)).join('')}</div>`).join('');
 }
