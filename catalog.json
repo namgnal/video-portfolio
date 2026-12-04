@@ -1,0 +1,699 @@
+{
+  "accounts": [
+    {
+      "platform": "抖音",
+      "nickname": "nagi",
+      "url": "https://www.douyin.com/user/MS4wLjABAAAAqrJq5i3zcr-tMymV7CeEuMNoBkesdMxlMdYksan_xvAfAX1heOtn-0KQqEkgxeaC"
+    },
+    {
+      "platform": "哔哩哔哩",
+      "nickname": "nagi在屋顶",
+      "url": "https://space.bilibili.com/3747586018118025/"
+    }
+  ],
+  "items": [
+    {
+      "id": "boss",
+      "category": "游戏音乐",
+      "title": "僵王博士战",
+      "status": "已发布代表作",
+      "featured": true,
+      "subtitle": "把不同声部，变成一场植物乐队的演出。",
+      "description": "围绕《植物大战僵尸》既有音乐，设计声部逐层进入、植物表演与游戏事件呼应，以砸瓜、鼓励、反击和领奖组织完整演出。此处播放已确认发布的逐层 V14 定稿，双平台原作品见下方链接。",
+      "role": "我独立策划场景与节奏，用自然语言驱动 Codex 生成和修改 Python / FFmpeg 制作代码，组织素材、反复审片并完成系列公开发布。",
+      "tags": [
+        "Vibe Coding",
+        "音乐与角色编排",
+        "公开作品"
+      ],
+      "kind": "code",
+      "links": [
+        {
+          "label": "哔哩哔哩原视频",
+          "url": "https://www.bilibili.com/video/BV1RZyWzdE6Z/"
+        },
+        {
+          "label": "抖音原视频",
+          "url": "https://www.douyin.com/video/7710232018985962787"
+        }
+      ],
+      "duration": 115.5,
+      "width": 1920,
+      "height": 1080,
+      "poster": "./assets/boss.jpg",
+      "media": "./media/boss.mp4",
+      "moments": [
+        {
+          "start": 18,
+          "duration": 14,
+          "title": "剧情与舞台",
+          "description": "发布定稿 00:18–00:32 的片段，对应角色入场、舞台布局与空间关系。",
+          "media": "./media/boss_at_18.mp4"
+        },
+        {
+          "start": 29,
+          "duration": 20,
+          "title": "砸瓜与反击",
+          "description": "发布定稿 00:29–00:49 的片段，对应动作因果、剧情铺垫与音乐回应。",
+          "media": "./media/boss_at_29.mp4"
+        },
+        {
+          "start": 45,
+          "duration": 20,
+          "title": "换段与角色接续",
+          "description": "发布定稿 00:45–01:05 的片段，用于查看音乐换段附近的角色状态与动作接续。",
+          "media": "./media/boss_at_45.mp4"
+        }
+      ]
+    },
+    {
+      "id": "recommendation",
+      "category": "知识动画",
+      "title": "下一条，真的合你胃口吗？",
+      "status": "完整成片",
+      "featured": true,
+      "subtitle": "让一个想学炒饭的人，带观众理解推荐算法。",
+      "description": "围绕人物一直没有吃上晚饭的处境组织七章故事，把候选、排序、反馈和探索变成可见的卡片、动作与结果。",
+      "role": "我负责主题与叙事取舍、分镜和视听设计，通过自然语言引导 AI 生成及修改 Manim 动画代码，迭代旁白、画面与合成。",
+      "tags": [
+        "故事与信息结构",
+        "Manim 程序动画",
+        "旁白与视听节奏"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 371.3,
+      "width": 1280,
+      "height": 720,
+      "poster": "./assets/recommendation.jpg",
+      "media": "./media/recommendation.mp4"
+    },
+    {
+      "id": "circle",
+      "category": "知识动画",
+      "title": "圆的面积，为什么是 πr²？",
+      "status": "完整测试片",
+      "featured": true,
+      "subtitle": "把公式背后的推导，做成连续可见的变化。",
+      "description": "扇形重排、弧线局部放大、整体与局部对应，逐步走到 πr × r；保留几何关系，让画面承担解释。",
+      "role": "我组织讲解顺序，判断哪些画面真正帮助理解，提出局部放大、字幕层次与变换衔接要求，再通过代码迭代成片。",
+      "tags": [
+        "几何可视化",
+        "字幕与声音配合",
+        "解释性动画"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 112.066667,
+      "width": 1920,
+      "height": 1080,
+      "poster": "./assets/circle.jpg",
+      "media": "./media/circle.mp4"
+    },
+    {
+      "id": "line_rider",
+      "category": "物理动作",
+      "title": "Troublemaker",
+      "status": "完整段落 · 未定稿",
+      "featured": true,
+      "subtitle": "轨道、腾空与身体动作，一起跟随音乐。",
+      "description": "在 Line Rider 原生物理中设计轨道、弹射后翻与落轨承接，让身体重音与乐句变化成为观看重点。",
+      "role": "我确定动作表现和音乐关系，反复比较卡点、速度与力度，指导 AI 编写和调整轨道生成、镜头及检查代码。",
+      "tags": [
+        "物理运动编排",
+        "音乐卡点",
+        "动态镜头"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 45.75,
+      "width": 1280,
+      "height": 720,
+      "poster": "./assets/line_rider.jpg",
+      "media": "./media/line_rider.mp4"
+    },
+    {
+      "id": "frog",
+      "category": "纸面音乐",
+      "title": "小跳蛙",
+      "status": "完整副歌",
+      "featured": true,
+      "subtitle": "让纸上的角色和音符，拥有同一个节奏。",
+      "description": "以暖米色纸面组织池畔场景、角色动作与音符落点，完成 28.5 秒完整副歌。",
+      "role": "我设计场景、配色与表现方式，提出动作和接触关系要求，组织脚本渲染与审片迭代。",
+      "tags": [
+        "纸面场景",
+        "角色表演",
+        "声画对应"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 28.5,
+      "width": 1920,
+      "height": 1080,
+      "poster": "./assets/frog.jpg",
+      "media": "./media/frog.mp4"
+    },
+    {
+      "id": "croatian",
+      "category": "虚拟钢琴",
+      "title": "克罗地亚狂想曲",
+      "status": "22.4 秒小样",
+      "featured": true,
+      "subtitle": "琴键、双手与谱面，共同呈现音乐进行。",
+      "description": "探索虚拟手部触键、音符下落与固定谱面接续，让观众同时看见演奏动作和音乐结构。",
+      "role": "我判断触键、换位与换谱的观看体验，提出同步和衔接调整，推进程序动画迭代。画面为虚拟演奏。",
+      "tags": [
+        "虚拟手部与琴键",
+        "谱面接续",
+        "时序校准"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 22.4,
+      "width": 1280,
+      "height": 800,
+      "poster": "./assets/croatian.jpg",
+      "media": "./media/croatian.mp4"
+    },
+    {
+      "id": "cold_waves_full",
+      "category": "弦乐氛围",
+      "title": "寒光裂涛",
+      "status": "全曲候选 · 持续打磨",
+      "featured": true,
+      "subtitle": "用弓弦、雾纹与空间，组织多声部的起伏。",
+      "description": "以多组弦乐、弓弦与拨弦动作呈现声部主次，结合光色、空间背景和自然余韵，形成 247 秒全曲候选。",
+      "role": "我主导表现形式与氛围设计，比较动作、密度和背景方案，指导代码实现并持续审片返修。",
+      "tags": [
+        "多声部层次",
+        "弓弦动作",
+        "氛围与余韵"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 247.0,
+      "width": 1280,
+      "height": 720,
+      "poster": "./assets/cold_waves_full.jpg",
+      "media": "./media/cold_waves_full.mp4"
+    },
+    {
+      "id": "wind",
+      "category": "叙事 MV",
+      "title": "风会停",
+      "status": "24 秒有声试作",
+      "featured": true,
+      "subtitle": "从像素角色的动作，进入一段小故事。",
+      "description": "用 11 个镜头组织像素叙事，持续调整人物表演、动作结果与镜头衔接。",
+      "role": "我组织原创分镜与素材，判断动作因果和剪辑节奏，结合生成素材与代码动画完成短片试作。",
+      "tags": [
+        "原创分镜",
+        "动作因果",
+        "镜头重剪"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 24.0,
+      "width": 1920,
+      "height": 1080,
+      "poster": "./assets/wind.jpg",
+      "media": "./media/wind.mp4"
+    },
+    {
+      "id": "grasswalk",
+      "category": "游戏音乐",
+      "title": "白天草坪 · 完整演奏",
+      "status": "本地完整候选",
+      "featured": false,
+      "subtitle": "让植物表演和游戏事件，跟着音乐一起发生。",
+      "description": "新完整演奏版保留原曲推进，用开场僵尸同行、植物动作和场景事件组织观看过程。",
+      "role": "我比较动作小样，提出姿态、起音与根部稳定的修改要求，驱动代码迭代；当前播放为本地新版，平台链接对应已发布逐层版。",
+      "tags": [
+        "植物表演",
+        "音乐分层",
+        "场景事件"
+      ],
+      "kind": "code",
+      "links": [
+        {
+          "label": "哔哩哔哩逐层版",
+          "url": "https://www.bilibili.com/video/BV1wtkvzFEo4/"
+        },
+        {
+          "label": "抖音逐层版",
+          "url": "https://www.douyin.com/video/7714683626364898587"
+        }
+      ],
+      "duration": 197.95,
+      "width": 1280,
+      "height": 720,
+      "poster": "./assets/grasswalk.jpg",
+      "media": "./media/grasswalk.mp4"
+    },
+    {
+      "id": "tea_blender",
+      "category": "纸面音乐",
+      "title": "星茶会 · 纸上星光",
+      "status": "36.2 秒实验片段",
+      "featured": false,
+      "subtitle": "纸面、星光与音符之间的空间试验。",
+      "description": "通过 Blender 路线探索纸面音乐的空间、光影与运动表现。",
+      "role": "我选择视觉方向，组织素材与音乐节点，提出场景和运动修改，比较不同制作路线的效果。",
+      "tags": [
+        "Blender 动画",
+        "纸面光影",
+        "音乐节点"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 36.2,
+      "width": 1280,
+      "height": 720,
+      "poster": "./assets/tea_blender.jpg",
+      "media": "./media/tea_blender.mp4"
+    },
+    {
+      "id": "tea_remotion",
+      "category": "纸面音乐",
+      "title": "星茶会 · 双球分合",
+      "status": "8.8 秒修订小样",
+      "featured": false,
+      "subtitle": "双音分合与休止，也需要连续的动作。",
+      "description": "围绕小球闪现、双音同时发生和休止段连续运动进行修订，保留音头与落点对应。",
+      "role": "我提出表现问题与修改要求，指导 AI 迭代 Remotion 代码并比较画面。本案例基于已有开源工程制作独立对照。",
+      "tags": [
+        "Remotion",
+        "连续运动",
+        "局部返修"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 8.783333,
+      "width": 1920,
+      "height": 1080,
+      "poster": "./assets/tea_remotion.jpg",
+      "media": "./media/tea_remotion.mp4"
+    },
+    {
+      "id": "rush_e_latest",
+      "category": "虚拟钢琴",
+      "title": "Rush E · 密集击键",
+      "status": "3 秒方向验证",
+      "featured": false,
+      "subtitle": "为高密度音符寻找更有冲击力的身体表现。",
+      "description": "最新修订探索清晰度接近的多手身影和连续触键；整首修订尚未完成。",
+      "role": "我提出夸张程度、动作密度与主体清晰度要求，比较小样并推进代码修改。作为制作探索展示。",
+      "tags": [
+        "密集触键",
+        "动作表现探索",
+        "修订中"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 3.0,
+      "width": 1280,
+      "height": 800,
+      "poster": "./assets/rush_e_latest.jpg",
+      "media": "./media/rush_e_latest.mp4"
+    },
+    {
+      "id": "suitcase",
+      "category": "叙事 MV",
+      "title": "旅行箱里的空位",
+      "status": "15 秒独立试作",
+      "featured": false,
+      "subtitle": "用物件与动作，表达人物之间的关系。",
+      "description": "围绕旅行箱设计像素叙事分镜，迭代有限姿势下的动作与表演。",
+      "role": "我负责故事与分镜、素材组织和表演判断，结合生成素材和程序动画完成独立短样。",
+      "tags": [
+        "故事与物件",
+        "像素表演",
+        "程序动画"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 15.0,
+      "width": 1920,
+      "height": 1080,
+      "poster": "./assets/suitcase.jpg",
+      "media": "./media/suitcase.mp4"
+    },
+    {
+      "id": "moon",
+      "category": "叙事 MV",
+      "title": "月亮邮局",
+      "status": "45 秒独立试作",
+      "featured": false,
+      "subtitle": "在像素世界里，组织人物与场景的故事。",
+      "description": "独立的像素叙事尝试，以人物、场景和镜头关系构成音乐短片。",
+      "role": "我组织故事、分镜和素材，借助 AI 与代码推进画面制作和效果判断。",
+      "tags": [
+        "像素场景",
+        "故事组织",
+        "音乐短片"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 45.0,
+      "width": 1920,
+      "height": 1080,
+      "poster": "./assets/moon.jpg",
+      "media": "./media/moon.mp4"
+    },
+    {
+      "id": "last_bus",
+      "category": "叙事 MV",
+      "title": "末班车",
+      "status": "36 秒有声首样",
+      "featured": false,
+      "subtitle": "把像素游戏的视觉语言，带进音乐叙事。",
+      "description": "用像素场景、角色和镜头节奏完成一段有声故事首样。",
+      "role": "我确定叙事与视觉方向，组织素材和程序动画，比较镜头与人物动作的表达效果。",
+      "tags": [
+        "像素游戏语言",
+        "镜头节奏",
+        "有声叙事"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 36.0,
+      "width": 1280,
+      "height": 720,
+      "poster": "./assets/last_bus.jpg",
+      "media": "./media/last_bus.mp4"
+    },
+    {
+      "id": "rice",
+      "title": "一粒米的旅行",
+      "category": "生成式 AI 视频",
+      "status": "完整短片 · 网页展示",
+      "featured": false,
+      "subtitle": "从稻田到餐桌，用温暖的动画画面组织适合儿童理解的粮食故事。",
+      "description": "从稻田到餐桌，用温暖的动画画面组织适合儿童理解的粮食故事。",
+      "role": "我围绕 3–6 岁受众和适量取餐主题提出创作要求，比较样音并进行两轮声音返修，检查叙事与最终效果。",
+      "tags": [
+        "视频模型生成",
+        "分镜与审片",
+        "AI Agent 创作"
+      ],
+      "kind": "ai",
+      "links": [],
+      "duration": 124.708333,
+      "width": 1280,
+      "height": 720,
+      "poster": "./assets/rice.jpg",
+      "media": "./media/rice.mp4"
+    },
+    {
+      "id": "summer",
+      "title": "山亭夏日",
+      "category": "生成式 AI 视频",
+      "status": "完整短片 · 网页展示",
+      "featured": false,
+      "subtitle": "庭院、倒影、帘幕与蔷薇，把诗中的景物关系转为镜头。",
+      "description": "庭院、倒影、帘幕与蔷薇，把诗中的景物关系转为镜头。",
+      "role": "我组织画面方向、构图与风格要求，通过视频创作 AI Agent 推进生成、审片和修改。",
+      "tags": [
+        "视频模型生成",
+        "分镜与审片",
+        "AI Agent 创作"
+      ],
+      "kind": "ai",
+      "links": [],
+      "duration": 31.291667,
+      "width": 1280,
+      "height": 720,
+      "poster": "./assets/summer.jpg",
+      "media": "./media/summer.mp4"
+    },
+    {
+      "id": "autumn",
+      "title": "丑奴儿 · 天凉好个秋",
+      "category": "生成式 AI 视频",
+      "status": "完整短片 · 网页展示",
+      "featured": false,
+      "subtitle": "从少年到年长，通过人物、情绪和过渡呈现诗意变化。",
+      "description": "从少年到年长，通过人物、情绪和过渡呈现诗意变化。",
+      "role": "我提出少年与年长的两段式结构、白雾过渡，并要求保留朗读、修正字幕，推进成片迭代。",
+      "tags": [
+        "视频模型生成",
+        "分镜与审片",
+        "AI Agent 创作"
+      ],
+      "kind": "ai",
+      "links": [],
+      "duration": 31.378,
+      "width": 720,
+      "height": 1280,
+      "poster": "./assets/autumn.jpg",
+      "media": "./media/autumn.mp4"
+    },
+    {
+      "id": "grass_v20",
+      "title": "白天草坪 · 原版动作适配",
+      "category": "白天草坪 · 过程案例",
+      "status": "已采用的动作小样",
+      "featured": false,
+      "subtitle": "复用原版攻击姿态，按主音安排收头、吐出与回落，回声不重复触发攻击。",
+      "description": "复用原版攻击姿态，按主音安排收头、吐出与回落，回声不重复触发攻击。",
+      "role": "我认可这一动作方案，要求将它用于完整逐层演奏。AI据此继续修改与合成完整视频。",
+      "tags": [
+        "实际制作过程",
+        "自然语言引导编码",
+        "动作迭代"
+      ],
+      "kind": "case",
+      "links": [],
+      "duration": 8.75,
+      "width": 1920,
+      "height": 1080,
+      "poster": "./assets/grass_v20.jpg",
+      "media": "./media/grass_v20.mp4"
+    },
+    {
+      "id": "grass_v21",
+      "title": "白天草坪 · 逐层演奏定稿",
+      "category": "白天草坪 · 过程案例",
+      "status": "完整成片 · 已发布",
+      "featured": false,
+      "subtitle": "采用已确认的小样，完成111.35秒逐层演奏；保留统一的音乐时间线、开场、其他植物和收尾。",
+      "description": "采用已确认的小样，完成111.35秒逐层演奏；保留统一的音乐时间线、开场、其他植物和收尾。",
+      "role": "我确定最终采用方案，审看完整版本并确认定稿，再完成双平台公开发布。原曲与游戏美术为既有素材。",
+      "tags": [
+        "实际制作过程",
+        "自然语言引导编码",
+        "动作迭代"
+      ],
+      "kind": "case",
+      "links": [
+        {
+          "label": "哔哩哔哩原视频",
+          "url": "https://www.bilibili.com/video/BV1wtkvzFEo4/"
+        },
+        {
+          "label": "抖音原视频",
+          "url": "https://www.douyin.com/video/7714683626364898587"
+        }
+      ],
+      "duration": 111.35,
+      "width": 1920,
+      "height": 1080,
+      "poster": "./assets/grass_v21.jpg",
+      "media": "./media/grass_v21.mp4"
+    },
+    {
+      "id": "boss_v11",
+      "title": "僵王博士战 · 砸瓜停顿与反击",
+      "category": "僵王博士战 · 制作过程",
+      "status": "过程片段 · V11 · 14秒",
+      "featured": false,
+      "subtitle": "砸瓜后增加两秒情绪停顿，配合更自然的字幕与向日葵鼓励，再进入反击；后续声音、画面与字幕统一顺延。",
+      "description": "砸瓜后增加两秒情绪停顿，配合更自然的字幕与向日葵鼓励，再进入反击；后续声音、画面与字幕统一顺延。",
+      "role": "我指出原字幕过于生硬，要求用自然完整的表达呈现受挫与鼓励，并在反击前留出情绪停顿；引导 AI 修改字幕和合成时间线。",
+      "tags": [
+        "真实修订片段",
+        "自然语言引导编码",
+        "视听与时序判断"
+      ],
+      "kind": "case",
+      "links": [],
+      "duration": 14.0,
+      "width": 1280,
+      "height": 720,
+      "poster": "./assets/boss_v11.jpg",
+      "media": "./media/boss_v11.mp4"
+    },
+    {
+      "id": "boss_v13",
+      "title": "僵王博士战 · 无鼠标领奖",
+      "category": "僵王博士战 · 制作过程",
+      "status": "过程片段 · V13 · 15.5秒",
+      "featured": false,
+      "subtitle": "以奖杯出现、移动到中央和领奖音效形成结束，不加入鼠标点击表演；这一版随后继续修订底鼓收奏。",
+      "description": "以奖杯出现、移动到中央和领奖音效形成结束，不加入鼠标点击表演；这一版随后继续修订底鼓收奏。",
+      "role": "我把收尾要求收敛为直接呈现奖杯被领取的效果，不必体现鼠标，随后结束；审看代码生成的奖杯运动、光效与音效。",
+      "tags": [
+        "真实修订片段",
+        "自然语言引导编码",
+        "视听与时序判断"
+      ],
+      "kind": "case",
+      "links": [],
+      "duration": 15.5,
+      "width": 1280,
+      "height": 720,
+      "poster": "./assets/boss_v13.jpg",
+      "media": "./media/boss_v13.mp4"
+    },
+    {
+      "id": "boss_v14",
+      "title": "僵王博士战 · 全员收奏定稿",
+      "category": "僵王博士战 · 制作过程",
+      "status": "最终修订片段 · V14 · 10.5秒",
+      "featured": false,
+      "subtitle": "最后一行底鼓随全体自然收奏，清除该行音符并停止角色动作，让结尾集中到奖杯与银向日葵。",
+      "description": "最后一行底鼓随全体自然收奏，清除该行音符并停止角色动作，让结尾集中到奖杯与银向日葵。",
+      "role": "我认可其余部分后，继续指出底鼓也应退场、清空音符。引导 AI 修正旧循环逻辑，并确认最终完整版本，随后公开发布。",
+      "tags": [
+        "真实修订片段",
+        "自然语言引导编码",
+        "视听与时序判断"
+      ],
+      "kind": "case",
+      "links": [],
+      "duration": 10.5,
+      "width": 1280,
+      "height": 720,
+      "poster": "./assets/boss_v14.jpg",
+      "media": "./media/boss_v14.mp4"
+    }
+  ],
+  "snapshot": {
+    "date": "2026.12.04",
+    "scope": "抖音与B站合计，同一作品，播放次数未跨平台去重",
+    "total_plays": "149.9万",
+    "total_likes": "6.6万",
+    "douyin_plays": "105.6万",
+    "douyin_likes": "5.3万",
+    "bilibili_plays": "44.3万",
+    "bilibili_likes": "1.3万"
+  },
+  "archive": [
+    {
+      "title": "排山倒海 / Ultimate Battle",
+      "links": [
+        {
+          "label": "哔哩哔哩",
+          "url": "https://www.bilibili.com/video/BV1b41tztEEZ/"
+        },
+        {
+          "label": "抖音",
+          "url": "https://www.douyin.com/video/7712828792363830578"
+        }
+      ]
+    },
+    {
+      "title": "Loonboon",
+      "links": [
+        {
+          "label": "哔哩哔哩",
+          "url": "https://www.bilibili.com/video/BV1ETyYzXEdF/"
+        },
+        {
+          "label": "抖音",
+          "url": "https://www.douyin.com/video/7708001367226371337"
+        }
+      ]
+    },
+    {
+      "title": "蘑菇逐层演奏",
+      "links": [
+        {
+          "label": "哔哩哔哩",
+          "url": "https://www.bilibili.com/video/BV1vVygzJEaX/"
+        },
+        {
+          "label": "抖音",
+          "url": "https://www.douyin.com/video/7708475007512431882"
+        }
+      ]
+    },
+    {
+      "title": "夜晚完整版",
+      "links": [
+        {
+          "label": "哔哩哔哩",
+          "url": "https://www.bilibili.com/video/BV1EFy7zGEa1/"
+        },
+        {
+          "label": "抖音",
+          "url": "https://www.douyin.com/video/7708503533187796278"
+        }
+      ]
+    },
+    {
+      "title": "迷雾 / Rigor Mormist",
+      "links": [
+        {
+          "label": "哔哩哔哩",
+          "url": "https://www.bilibili.com/video/BV1x11wzJEkm/"
+        },
+        {
+          "label": "抖音",
+          "url": "https://www.douyin.com/video/7711801828953820451"
+        }
+      ]
+    },
+    {
+      "title": "屋顶完整版",
+      "links": [
+        {
+          "label": "哔哩哔哩",
+          "url": "https://www.bilibili.com/video/BV1sx1yzAEkg/"
+        },
+        {
+          "label": "抖音",
+          "url": "https://www.douyin.com/video/7710761994537749794"
+        }
+      ]
+    },
+    {
+      "title": "泳池逐层演奏",
+      "links": [
+        {
+          "label": "哔哩哔哩",
+          "url": "https://www.bilibili.com/video/BV1Pm1ezMEfv/"
+        },
+        {
+          "label": "抖音",
+          "url": "https://www.douyin.com/video/7709113828734192947"
+        }
+      ]
+    },
+    {
+      "title": "白天草坪 / Grasswalk",
+      "links": [
+        {
+          "label": "哔哩哔哩",
+          "url": "https://www.bilibili.com/video/BV1wtkvzFEo4/"
+        },
+        {
+          "label": "抖音",
+          "url": "https://www.douyin.com/video/7714683626364898587"
+        }
+      ]
+    },
+    {
+      "title": "泳池完整版",
+      "links": [
+        {
+          "label": "抖音",
+          "url": "https://www.douyin.com/video/7709482406100634923"
+        }
+      ]
+    }
+  ],
+  "caseCode": "FIRST=6500;START=FIRST/60;RETIRE=108.5;RELEASE=.75;DONE=RETIRE+RELEASE\n\n# …\n\ndef gain(t):return 1-R.smooth((t-RETIRE)/RELEASE)\n\n@functools.lru_cache(maxsize=48)\ndef retired_patch(frame_no):\n    t=min(DONE,frame_no/60);s=min(t,109-1/60)-2;g=gain(t)\n    membership,opacity,phase=film.membership,film.note_opacity,F.actor_phase\n    score_opacities=[(S,S.note_opacity) for S,fx in F.LAYOUTS.values()]\n    film.membership=lambda r,mt:g if r==5 else membership(r,mt)\n    film.note_opacity=lambda r,mt:g if r==5 else opacity(r,mt)\n    for S,original in score_opacities:S.note_opacity=film.note_opacity\n    # Integrate a linearly decelerating idle clock, then hold its final pose.\n    u=max(0,min(RELEASE,t-RETIRE));actor_clock=RETIRE-2+u-u*u/(2*RELEASE)\n    F.actor_phase=lambda r,mt,old_t:phase(r,mt,actor_clock) if r==5 else phase(r,mt,old_t)\n    try:\n        im=F.frame(s).crop(BOX)\n        if t>=DONE:\n            assert film.membership(5,F.clock(s))==0 and F.row_gain(5,F.clock(s))==0\n            assert not F.visible(5,F.clock(s))\n        return im\n    finally:\n        film.membership,film.note_opacity,F.actor_phase=membership,opacity,phase\n        for S,original in score_opacities:S.note_opacity=original",
+  "grassCaseCode": "class OboePerformer:\n def __init__(self,events,entry,exit_time):\n  self.entry=entry;self.exit=exit_time;self.rig=NativeShotRig()\n  self.main=[n for n in events if n['ch']==16]\n  self.echo=[n for n in events if n['ch']==17]\n  assert self.main and len(self.main)+len(self.echo)==len(events)\n  self.ts=[n['t'] for n in self.main]\n  self.lo,self.hi=self.rig.span('anim_shooting')\n  # Frame 66 is the authored maximum forward nozzle pose, not a new shape.\n  self.release=self.lo+12\n  self.shots=[]\n  for i,n in enumerate(self.main):\n   previous=n['t']-self.main[i-1]['t'] if i else None\n   following=self.main[i+1]['t']-n['t'] if i+1<len(self.main) else exit_time-n['t']\n   lead=.105 if previous is None else min(.16,.38*previous)\n   tail=min(.24,.56*following)\n   self.shots.append(dict(start=n['t']-lead,onset=n['t'],end=n['t']+tail,lead=lead,tail=tail))\n  assert all(a['end']<=b['start'] for a,b in zip(self.shots,self.shots[1:]))\n  self.starts=[s['start'] for s in self.shots]\n def state(self,t):\n  k=bisect.bisect_right(self.starts,t)\n  if not k or t>=self.exit:return None\n  s=self.shots[k-1]\n  if t>=s['end']:return None\n  if t<s['onset']:\n   position=self.lo+(self.release-self.lo)*(t-s['start'])/s['lead']\n  else:\n   position=self.release+(self.hi-self.release)*(t-s['onset'])/s['tail']\n  # Smooth entry/return without changing any native peak pose or proportions.\n  blend=min(.035,s['lead']*.3,s['tail']*.3)\n  weight=smooth((t-s['start'])/blend)*smooth((s['end']-t)/blend)\n  return dict(position=position,weight=weight,onset=s['onset'])\n def frame(self,idle_time,t):\n  return self.rig.render(idle_time,attack_age=self.state(t),size=(180,140),scale=.98,anchor=(90,115))\n"
+}
