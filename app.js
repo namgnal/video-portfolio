@@ -1,6 +1,6 @@
 'use strict';
 const $ = (selector) => document.querySelector(selector);
-let catalog, activeFilter = '精选', previousFocus, requestedStart = 0;
+let catalog, pendingPlay, activeFilter = '精选', previousFocus, requestedStart = 0;
 const dialog = $('#player-dialog'), video = $('#video-player');
 const icons = {
   github: '<svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>',
@@ -20,34 +20,73 @@ function renderWorks() {
   const code = catalog.items.filter(i=>i.kind === 'code');
   const filtered = code.filter(i=>activeFilter === '全部' || (activeFilter === '精选' ? i.featured : i.category === activeFilter));
   $('#work-grid').innerHTML = filtered.map(card).join('');
-  $('#result-count').textContent = `${activeFilter} · ${filtered.length} 部作品${activeFilter === '精选' ? ' / 覆盖 7 类创作形式' : ''}`;
+  $('#result-count').textContent = `${activeFilter} · ${filtered.length} 部作品${activeFilter === '精选' ? ` / 覆盖 ${new Set(filtered.map(i=>i.category)).size} 类创作形式` : ''}`;
   document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===activeFilter;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
 }
-function openWork(id, start = 0) {
+function openWork(id, start = 0, playNow = true) {
+  if(!catalog){pendingPlay={id,start};return;}
   const item = catalog?.items.find(i=>i.id===id);if(!item)return;
   const moment = item.moments?.find(m=>m.start===Number(start));
   requestedStart = moment ? 0 : (Number.isFinite(Number(start)) ? Math.max(0, Number(start)) : 0);
-  previousFocus=document.activeElement;
+  if(!dialog.open)previousFocus=document.activeElement;
   $('#player-category').textContent=item.kind==='ai'?'生成式 AI 视频':`${item.category} · Vibe Coding`;
   $('#player-title').textContent=moment?`${item.title} · ${moment.title}`:item.title;
   $('#player-status').textContent=moment?`发布成片节选 · ${durationLabel(moment.start)}–${durationLabel(moment.start+moment.duration)}`:item.status;
   $('#player-duration').textContent=durationLabel(moment?.duration??item.duration);
+  $('#player-cues').innerHTML=(item.cues||[]).map(([time,label])=>
+    `<button class="cue-button" type="button" data-cue="${time}">${durationLabel(time)}　${escapeHTML(label)}</button>`
+  ).join('');
   $('#player-description').textContent=moment?moment.description:item.description;
   $('#player-role').textContent=item.role;
   $('#player-tags').innerHTML=item.tags.map(t=>`<span>${escapeHTML(t)}</span>`).join('');
   $('#player-links').innerHTML=(moment?`<button class="text-button" data-work="${item.id}">观看完整视频</button>`:'')+item.links.map(l=>linkMarkup(l)).join('');
+  if(item.related) $('#player-links').insertAdjacentHTML('beforeend',
+    `<button type="button" class="text-button" data-work="${escapeHTML(item.related.id)}">${escapeHTML(item.related.label)}</button>`);
   $('#video-error').hidden=true;
   dialog.classList.toggle('portrait',item.height>item.width);
   video.pause();video.poster=item.poster;video.src=moment?.media??item.media;video.load();
   if(!dialog.open)dialog.showModal();
   document.body.classList.add('modal-open');
-  video.play().catch(()=>{});
+  dialog.scrollTop=0;$('.player-info').scrollTop=0;
+  if(playNow)video.play().catch(()=>{});
   $('#close-player').focus({preventScroll:true});
 }
 function closePlayer(){if(dialog.open)dialog.close();}
 function revealEvidence(hash){const target=document.getElementById(hash.replace(/^#/,''));if(target instanceof HTMLDetailsElement)target.open=true;}
-window.addEventListener('hashchange',()=>revealEvidence(location.hash));
-dialog.addEventListener('close',()=>{requestedStart=0;video.pause();video.removeAttribute('src');video.load();document.body.classList.remove('modal-open');previousFocus?.focus({preventScroll:true});});
+function openFromHash(){
+  const match=/^#watch-([a-z0-9_-]+)$/.exec(location.hash);
+  if(match&&catalog?.items.some(i=>i.id===match[1]))openWork(match[1],0,false);
+  else revealEvidence(location.hash);
+}
+window.addEventListener('hashchange',openFromHash);
+$('#player-cues').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-cue]');
+  if(!btn)return;
+  requestedStart=Number(btn.dataset.cue);
+  if(video.readyState>=1) video.currentTime=requestedStart;
+  video.play().catch(()=>{});
+});
+const handNote=$('#ink-copy').textContent;
+const frameNotes={
+  '180':{name:'雨中伸手',copy:handNote},
+  '148':{name:'灯下侧影',copy:'初版里，长发和后脑的交界很硬，脸部和衣料上也有明显的颗粒。我要求修整发根，减轻人物表面的纹理。对照发髻边缘和脸侧，还能看到窗外保留的水墨层次。'}
+};
+document.querySelectorAll('[data-ink]').forEach(btn=>btn.addEventListener('click',()=>{
+  const time=btn.dataset.ink;
+  const note=frameNotes[time];
+  document.querySelectorAll('[data-ink]').forEach(other=>other.setAttribute('aria-pressed',String(btn===other)));
+  for(const [id,version,label] of [['#ink-old','draft','初版'],['#ink-new','final','修订版']]){
+    $(id).src=`./assets/guixin-${time}-${version}.jpg`;
+    $(id).alt=label+'，'+note.name;
+  }
+  $('#ink-copy').textContent=note.copy;
+  const start=Number(time)-3;
+  $('#ink-play').dataset.start=start;
+  $('#ink-play').textContent='从 '+durationLabel(start).padStart(5,'0')+' 看动作';
+}));
+dialog.addEventListener('close',()=>{
+  if(location.hash.startsWith('#watch-'))history.replaceState(null,'',location.pathname+location.search);
+  requestedStart=0;video.pause();video.removeAttribute('src');video.load();document.body.classList.remove('modal-open');previousFocus?.focus({preventScroll:true});});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const box=dialog.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)closePlayer();}});
 $('#close-player').addEventListener('click',closePlayer);
 video.addEventListener('error',()=>{if(video.getAttribute('src'))$('#video-error').hidden=false;});
@@ -58,11 +97,13 @@ document.addEventListener('click',e=>{
   const filter=e.target.closest('[data-filter]');if(filter){activeFilter=filter.dataset.filter;renderWorks();}
 });
 async function init(){
-  const response=await fetch('./catalog.json?v=review-20261204');if(!response.ok)throw new Error(`Catalog: ${response.status}`);
+  const response=await fetch('./catalog.json?v=screening-1214');
+  if(!response.ok)throw new Error(`Catalog: ${response.status}`);
   catalog=await response.json();
   $('#case-code').textContent=catalog.caseCode;
   $('#grass-case-code').textContent=catalog.grassCaseCode;
-  revealEvidence(location.hash);
+  if(pendingPlay)openWork(pendingPlay.id,pendingPlay.start);
+  else openFromHash();
   document.querySelectorAll('[data-accounts]').forEach(el=>{el.innerHTML=catalog.accounts.map(a=>`<a class="account-link" href="${escapeHTML(a.url)}" target="_blank" rel="noopener noreferrer">${a.platform==='抖音'?icons.douyin:a.platform==='GitHub'?icons.github:icons.bili}<span>${a.platform==='哔哩哔哩'?'B站':a.platform}主页</span><span class="nickname">${escapeHTML(a.nickname)}</span></a>`).join('');});
   renderWorks();$('#ai-grid').innerHTML=catalog.items.filter(i=>i.kind==='ai').map(card).join('');
   $('#archive-links').innerHTML=catalog.archive.map(w=>`<div class="archive-item"><p>${escapeHTML(w.title)}</p>${w.links.map(l=>linkMarkup(l)).join('')}</div>`).join('');

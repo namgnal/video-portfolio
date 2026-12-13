@@ -2,45 +2,75 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex, nofollow"><meta name="description" content="nagi / namgnal 的视频创作作品集：音乐可视化、知识动画、物理运动、虚拟演奏、纸面音乐、叙事MV与生成式AI视频。">
+  <meta name="robots" content="noindex, nofollow"><meta name="description" content="nagi / namgnal 的视频创作作品集：《红尘客栈·归心》水墨动画、《僵王博士战》音乐可视化、《Rush E》虚拟钢琴、知识动画与生成式 AI 视频。">
   <title>nagi · 视频创作与 Vibe Coding</title>
   <meta property="og:title" content="nagi · 视频创作与 Vibe Coding"><meta property="og:description" content="音乐可视化、程序动画与生成式 AI 视频。查看代表作、真实制作过程和可复用工作流。"><meta property="og:type" content="website">
-  <meta property="og:url" content="https://namgnal.github.io/video-portfolio/"><meta property="og:image" content="https://namgnal.github.io/video-portfolio/assets/boss.jpg">
+  <meta property="og:url" content="https://namgnal.github.io/video-portfolio/"><meta property="og:image" content="https://namgnal.github.io/video-portfolio/assets/guixin.jpg">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./retrospective.css">
-  <script src="./app.js?v=review-20261204" defer></script>
+  <link rel="stylesheet" href="./screening.css?v=1214">
+  <link rel="preload" as="fetch" href="./catalog.json?v=screening-1214" crossorigin>
+  <script src="./app.js?v=screening-1214" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#works">跳到作品</a>
 <header class="site-header"><div class="nav-shell">
   <a class="brand" href="#top" aria-label="nagi 作品集首页"><span class="brand-mark" aria-hidden="true">n</span><span>nagi <small>/ namgnal</small></span></a>
-  <nav aria-label="主导航"><a href="#works">作品</a><a href="#case-study">过程案例</a><a href="#workflow">工作流</a><a href="#ai-films">AI 影像</a></nav>
-  <span class="preview-label">视频作品集</span>
+  <nav aria-label="主导航"><a href="#works">作品</a><a href="#guixin">水墨对照</a><a href="#case-study">主案例</a><a href="#workflow">工作流</a><a href="#ai-films">AI 影像</a></nav>
+  <span class="preview-label">nagi　/　作品集</span>
 </div></header>
 <main id="top">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow">视频创作 · VIBE CODING</p>
       <h1 id="hero-title">让声音有形，<br>让故事可见。</h1>
-      <p class="hero-intro">我把视频创意拆成素材、动作、时序与验收要求，<br class="desktop-break">用自然语言驱动 AI 编码，独立完成作品。<br>在持续制作中，将有效的创作判断沉淀为工作流与 Skill。</p>
-      <div class="hero-actions"><a class="button primary" href="#works">浏览作品</a><a class="button quiet" href="#case-study">任务与制作过程</a></div>
+      <p class="hero-intro">我是 nagi。用自然语言和代码编排声部、动作与镜头，从一段有声小样开始，把音乐做成看得见的故事。</p>
+      <div class="hero-actions"><a class="button primary" href="#works">浏览作品</a><a class="button quiet" href="#case-study">看《僵王博士战》制作过程</a></div>
       <div class="account-block"><span>我的创作账号</span><div class="account-links" data-accounts></div></div>
     </div>
     <div class="hero-screen">
-      <button class="hero-feature" type="button" data-work="boss" aria-label="播放代表作僵王博士战">
-        <img src="./assets/boss.jpg" alt="植物乐队在屋顶随音乐演奏" fetchpriority="high">
+      <button class="hero-feature" type="button" data-work="guixin" aria-label="播放红尘客栈·归心完整音乐动画">
+        <img src="./assets/guixin.jpg" alt="红梅与落日下，青衣与红衣两人隔水相望" fetchpriority="high" width="1600" height="900">
         <span class="hero-shade"></span><span class="play-disc" aria-hidden="true"></span>
-        <span class="feature-caption"><span>已发布代表作</span><strong>僵王博士战</strong><span>音乐拆解 · 植物乐队</span></span>
-        <span class="watch-label">点击观看</span>
+        <span class="feature-caption"><span>新作 · 水墨动画</span><strong>红尘客栈 · 归心</strong><span>GPT-6.3　 /　 04:34</span></span>
+        <span class="watch-label">播放全片</span>
       </button>
-      <div class="film-strip" aria-label="更多创作形式">
-        <button data-work="recommendation"><img src="./assets/recommendation.jpg" alt="推荐算法动画的厨房人物场景"><span>知识与故事</span></button>
-        <button data-work="frog"><img src="./assets/frog.jpg" alt="小跳蛙纸面音乐场景"><span>纸面音乐</span></button>
-        <button data-work="croatian"><img src="./assets/croatian.jpg" alt="虚拟钢琴的手部琴键与谱面"><span>虚拟演奏</span></button>
+      <div class="film-strip" aria-label="播放其他代表作品">
+        <button data-work="boss"><img src="./assets/boss.jpg" alt="屋顶植物乐队"><span>僵王博士战</span></button>
+        <button data-work="rush-e"><img src="./assets/rush-e.jpg" alt="超现实多手虚拟钢琴"><span>Rush E</span></button>
+        <button data-work="recommendation"><img src="./assets/recommendation.jpg" alt="知识动画中的人物"><span>推荐算法</span></button>
       </div>
     </div>
   </section>
-  <div class="public-proof wrap"><p>一部公开作品的真实反馈 <span>《僵王博士战》</span></p><div><strong>149.9万</strong><span>全网累计播放</span></div><div><strong>6.6万</strong><span>累计点赞</span></div><small class="platform-breakdown"><span>抖音：105.6万播放 · 5.3万赞</span><span>B站：44.3万播放 · 1.3万赞</span><span>截至 2026.12.04 · 抖音与B站合计</span></small></div>
+  <section class="wrap ink-study" id="guixin" aria-labelledby="ink-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">红尘客栈 · 归心　 /　 两版同帧对照</p><h2 id="ink-title">雨里的手，灯下的发丝</h2></div>
+      <div class="ink-switch" role="group" aria-label="选择比对镜头">
+        <button type="button" data-ink="180" aria-pressed="true">03:00　雨中伸手</button>
+        <button type="button" data-ink="148" aria-pressed="false">02:28　灯下侧影</button>
+      </div>
+    </div>
+    <div class="ink-pair">
+      <figure><img id="ink-old" src="./assets/guixin-180-draft.jpg" width="960" height="540" alt="初版，雨中伸手"><figcaption>初版</figcaption></figure>
+      <figure><img id="ink-new" src="./assets/guixin-180-final.jpg" width="960" height="540" alt="修订版，雨中伸手"><figcaption>修订版</figcaption></figure>
+    </div>
+    <div class="ink-note"><p id="ink-copy" aria-live="polite">初版里，左手拇指像从掌心长了出来。我把手指和关节的连接问题反馈给 GPT-6.3。修订后，左手掌心向上摊开，右手指尖垂下，两只手之间的距离也更容易看清了。</p>
+    <button type="button" id="ink-play" class="button quiet" data-work="guixin" data-start="177">从 02:57 看动作</button></div>
+  </section>
+  <section class="works-section wrap" id="works" aria-labelledby="works-title">
+    <div class="section-heading"><div><p class="eyebrow">音乐 · 知识 · 叙事</p><h2 id="works-title">视频作品</h2></div><p>点开画面看成片。<br>《归心》和《Rush E》可直接跳到重点镜头。</p></div>
+    <div class="filter-bar" role="group" aria-label="按创作形式筛选">
+      <button class="active" aria-pressed="true" data-filter="精选">精选</button><button aria-pressed="false" data-filter="全部">全部</button><button aria-pressed="false" data-filter="水墨动画">水墨动画</button>
+      <button aria-pressed="false" data-filter="知识动画">知识动画</button><button aria-pressed="false" data-filter="游戏音乐">游戏音乐</button>
+      <button aria-pressed="false" data-filter="纸面音乐">纸面音乐</button><button aria-pressed="false" data-filter="物理动作">物理动作</button>
+      <button aria-pressed="false" data-filter="虚拟钢琴">虚拟钢琴</button><button aria-pressed="false" data-filter="弦乐氛围">弦乐氛围</button><button aria-pressed="false" data-filter="叙事 MV">叙事 MV</button>
+    </div>
+    <div class="gallery-meta"><p id="result-count" aria-live="polite">正在读取作品…</p><span>完整作品与探索片段，分别标明状态</span></div>
+    <div class="work-grid" id="work-grid"></div>
+    <details class="public-archive"><summary>更多已发布的 PVZ 系列作品 <span>抖音 / B站原视频</span></summary><div id="archive-links" class="archive-grid"></div></details>
+  </section>
+
+  <div class="public-proof wrap"><p>一部公开作品的真实反馈 <span>《僵王博士战》</span></p><div><strong>149.9万</strong><span>双平台累计播放</span></div><div><strong>6.6万</strong><span>累计点赞</span></div><small class="platform-breakdown"><span>抖音：105.6万播放 · 5.3万赞</span><span>B站：44.3万播放 · 1.3万赞</span><span>截至 2026.12.04 · 抖音与B站合计</span></small></div>
 
   <section class="case-study wrap" id="case-study" aria-labelledby="case-title">
     <div class="section-heading"><div><p class="eyebrow">主案例 · VIBE CODING 的完整实践</p><h2 id="case-title">僵王博士战：把创作理解<br>写进任务、代码与工作流。</h2></div><p>从音乐与剧情设计，到程序实现与交付。<br>具体判断、真实工程与视频结果对应呈现。</p></div>
@@ -158,19 +188,6 @@ V.GRID=[(center(row,col),root_y(row)) for row in [3,4] for col in [11,12,13]]</c
     </div><p class="source-caption">以上为现有 Skill 原文节选。具体角色、秒数与版式留在各曲案例；后续题材先通过小样检验规则的适用性。</p></div>
   </section>
 
-  <section class="works-section wrap" id="works" aria-labelledby="works-title">
-    <div class="section-heading"><div><p class="eyebrow">代码驱动的视频创作</p><h2 id="works-title">不同形式，同样认真完成。</h2></div><p>音乐、知识、动作与叙事。<br>点开画面，观看作品与创作说明。</p></div>
-    <div class="filter-bar" role="group" aria-label="按创作形式筛选">
-      <button class="active" aria-pressed="true" data-filter="精选">精选</button><button aria-pressed="false" data-filter="全部">全部</button>
-      <button aria-pressed="false" data-filter="知识动画">知识动画</button><button aria-pressed="false" data-filter="游戏音乐">游戏音乐</button>
-      <button aria-pressed="false" data-filter="纸面音乐">纸面音乐</button><button aria-pressed="false" data-filter="物理动作">物理动作</button>
-      <button aria-pressed="false" data-filter="虚拟钢琴">虚拟钢琴</button><button aria-pressed="false" data-filter="弦乐氛围">弦乐氛围</button><button aria-pressed="false" data-filter="叙事 MV">叙事 MV</button>
-    </div>
-    <div class="gallery-meta"><p id="result-count" aria-live="polite">正在读取作品…</p><span>完整作品与探索片段，分别标明状态</span></div>
-    <div class="work-grid" id="work-grid"></div>
-    <details class="public-archive"><summary>更多已发布的 PVZ 系列作品 <span>抖音 / B站原视频</span></summary><div id="archive-links" class="archive-grid"></div></details>
-  </section>
-
   <section class="process-section" id="process" aria-labelledby="process-title"><div class="wrap">
     <div class="section-heading"><div><p class="eyebrow">从想法到成片</p><h2 id="process-title">这些判断，也用在<br>其他视频形式里。</h2></div><p>从音乐到物理运动、知识讲解与叙事，<br>我都把表达目标落到动作、关系和可检查的结果。</p></div>
     <div class="process-flow"><span>创意与分镜</span><i aria-hidden="true"></i><span>自然语言驱动编码</span><i aria-hidden="true"></i><span>运行与审片</span><i aria-hidden="true"></i><span>反馈、修改与交付</span></div>
@@ -189,11 +206,11 @@ V.GRID=[(center(row,col),root_y(row)) for row in [3,4] for col in [11,12,13]]</c
   </section>
   <section class="closing wrap"><div><p class="eyebrow">继续看我的创作</p><h2>新形式，还在不断生长。</h2><p>平台主页记录已发布的作品，这里收集更多完整成片与制作探索。</p></div><div class="account-links" data-accounts></div></section>
 </main>
-<footer class="wrap"><span>nagi / namgnal · 视频创作作品集</span><span>视频作品集 · 2026.12.04</span><p>音乐类作品使用既有曲目；虚拟演奏为动画呈现。作品状态见各案例说明。网页使用完整时长的播放副本，制作检查对应原始交付文件。</p></footer>
+<footer class="wrap"><span>nagi / namgnal · 视频创作作品集</span><span>视频作品集 · 2026.12.14</span><p>音乐类作品使用既有曲目，虚拟演奏以动画呈现。网页使用适合在线播放的副本，完整成片与试作片段分别标明。</p></footer>
 <dialog id="player-dialog" aria-labelledby="player-title">
   <div class="dialog-top"><div><span id="player-category"></span><h2 id="player-title"></h2></div><button class="close-button" id="close-player" aria-label="关闭播放器">关闭 <span aria-hidden="true">×</span></button></div>
   <div class="player-layout"><div class="video-stage"><video id="video-player" controls playsinline preload="metadata"></video><p id="video-error" hidden>视频暂时无法读取，请关闭后重试。</p></div>
-  <div class="player-info"><div class="player-status"><span id="player-status"></span><span id="player-duration"></span></div><p id="player-description"></p><h3>我的创作与承担</h3><p id="player-role"></p><div class="tags" id="player-tags"></div><div class="platform-links" id="player-links"></div></div></div>
+  <div class="player-info"><div class="player-status"><span id="player-status"></span><span id="player-duration"></span></div><div class="cue-list" id="player-cues" aria-label="跳至视频段落"></div><p id="player-description"></p><h3>我的创作与承担</h3><p id="player-role"></p><div class="tags" id="player-tags"></div><div class="platform-links" id="player-links"></div></div></div>
 </dialog>
 <div id="page-error" class="page-error" hidden>作品暂时没有加载成功，请刷新页面重试。</div>
 </body>

@@ -18,6 +18,50 @@
   ],
   "items": [
     {
+      "id": "guixin",
+      "category": "水墨动画",
+      "title": "红尘客栈 · 归心",
+      "status": "完整 MV · 非官方作品",
+      "featured": true,
+      "subtitle": "一把红伞，一条红线。让雨中的两只手讲完离别和重逢。",
+      "description": "燕子从墨圈里飞出，经过竹林、客栈和雨桥，最后又飞回月下。人物的红衣与墨色山水贯穿全片。原曲《红尘客栈》，周杰伦作曲、演唱，方文山作词，黄雨勋编曲。",
+      "role": "我用 GPT-6.3 制作这支水墨音乐动画。看过初版后，我指出长发和后脑的断接、手指与手腕的形态问题，并要求减轻人物和留白上的颗粒感。",
+      "tags": [
+        "GPT-6.3",
+        "水墨叙事",
+        "1080p60 原片"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 274.083333,
+      "width": 1280,
+      "height": 720,
+      "poster": "./assets/guixin.jpg",
+      "media": "./media/guixin.mp4",
+      "cues": [
+        [
+          0,
+          "片头"
+        ],
+        [
+          57,
+          "伞下相遇"
+        ],
+        [
+          146,
+          "灯下侧影"
+        ],
+        [
+          177,
+          "雨中伸手"
+        ],
+        [
+          241,
+          "共执一伞"
+        ]
+      ]
+    },
+    {
       "id": "boss",
       "category": "游戏音乐",
       "title": "僵王博士战",
@@ -70,6 +114,50 @@
           "media": "./media/boss_at_45.mp4"
         }
       ]
+    },
+    {
+      "id": "rush-e",
+      "category": "虚拟钢琴",
+      "title": "Rush E",
+      "status": "已发布 · 完整演奏",
+      "featured": true,
+      "subtitle": "从两只手到满屏音符，跟着节奏看超现实的多手演奏。",
+      "description": "开头几次短促的闪前，先让人瞥见后半段的演奏密度。等乐句逐渐加快，更多双手加入，同一排琴键上出现交错的声部。全片为虚拟演奏动画。",
+      "role": "我从击键小样开始，比较手部动作和落音的对应关系，要求保留起音、减少手部瞬移。最后按音乐动机安排闪前剪辑，推进到完整演奏版。",
+      "tags": [
+        "程序动画",
+        "MIDI",
+        "60 fps"
+      ],
+      "kind": "code",
+      "links": [],
+      "duration": 145.283333,
+      "width": 1280,
+      "height": 800,
+      "poster": "./assets/rush-e.jpg",
+      "media": "./media/rush-e.mp4",
+      "cues": [
+        [
+          0,
+          "开场闪前"
+        ],
+        [
+          90,
+          "声部交错"
+        ],
+        [
+          117,
+          "密集多手"
+        ],
+        [
+          128,
+          "高潮"
+        ]
+      ],
+      "related": {
+        "id": "rush_e_latest",
+        "label": "对照早期 3 秒小样"
+      }
     },
     {
       "id": "recommendation",
@@ -164,7 +252,7 @@
       "category": "虚拟钢琴",
       "title": "克罗地亚狂想曲",
       "status": "22.4 秒小样",
-      "featured": true,
+      "featured": false,
       "subtitle": "琴键、双手与谱面，共同呈现音乐进行。",
       "description": "探索虚拟手部触键、音符下落与固定谱面接续，让观众同时看见演奏动作和音乐结构。",
       "role": "我判断触键、换位与换谱的观看体验，提出同步和衔接调整，推进程序动画迭代。画面为虚拟演奏。",
@@ -303,24 +391,27 @@
     {
       "id": "rush_e_latest",
       "category": "虚拟钢琴",
-      "title": "Rush E · 密集击键",
-      "status": "3 秒方向验证",
+      "title": "Rush E · 早期击键小样",
+      "status": "早期试作 · 3 秒",
       "featured": false,
       "subtitle": "为高密度音符寻找更有冲击力的身体表现。",
-      "description": "最新修订探索清晰度接近的多手身影和连续触键；整首修订尚未完成。",
+      "description": "用三秒短样检查多手身影的清晰度和触键密度。后来采用闪前剪辑，扩展为完整演奏。",
       "role": "我提出夸张程度、动作密度与主体清晰度要求，比较小样并推进代码修改。作为制作探索展示。",
       "tags": [
         "密集触键",
-        "动作表现探索",
-        "修订中"
+        "动作试作"
       ],
-      "kind": "code",
+      "kind": "case",
       "links": [],
       "duration": 3.0,
       "width": 1280,
       "height": 800,
       "poster": "./assets/rush_e_latest.jpg",
-      "media": "./media/rush_e_latest.mp4"
+      "media": "./media/rush_e_latest.mp4",
+      "related": {
+        "label": "播放《Rush E》完整版",
+        "id": "rush-e"
+      }
     },
     {
       "id": "suitcase",
