@@ -70,3 +70,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ad
   #player-dialog .cue-list button{min-height:42px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+.quality-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.quality-row button{font:inherit;font-size:14px;min-height:40px;color:var(--accent);background:transparent;border:1px solid #526e94;border-radius:7px;padding:5px 12px}
+.quality-row button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.quality-row button:disabled{opacity:.6;cursor:not-allowed}
+#quality-notice:not(:empty){display:block;color:#f3d5b0;font-size:13px;margin-top:7px}
+#quality:not([hidden])+.cue-list{margin-block:10px 14px}
+@media(max-width:500px){#top .film-strip button:first-child span{font-size:11px;line-height:1.35}}

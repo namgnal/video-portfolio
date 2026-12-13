@@ -23,6 +23,55 @@ function renderWorks() {
   $('#result-count').textContent = `${activeFilter} · ${filtered.length} 部作品${activeFilter === '精选' ? ` / 覆盖 ${new Set(filtered.map(i=>i.category)).size} 类创作形式` : ''}`;
   document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===activeFilter;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
 }
+const quality = $('#quality');
+const hdButton = $('#quality-hd');
+const lightButton = $('#quality-light');
+const notice = $('#quality-notice');
+let stream = null, currentItem = null, isHD = false;
+function detachStream(){
+  const old = stream;
+  stream = null;
+  if (old) old.destroy();
+}
+function switchSource(high, start, resume, message = '') {
+  video.pause();
+  detachStream();
+  const item = currentItem;
+  requestedStart = start;
+  const useMse = !!(item.stream && window.Hls?.isSupported());
+  const supported = useMse || !!video.canPlayType('application/vnd.apple.mpegurl');
+  isHD = !!(high && item.stream && supported);
+  quality.hidden = !item.stream;
+  hdButton.disabled = !supported;
+  hdButton.setAttribute('aria-pressed', String(isHD));
+  lightButton.setAttribute('aria-pressed', String(!isHD));
+  notice.textContent = item.stream && !supported ? '此浏览器暂不支持原画播放，已使用流畅版。' : message;
+  $('#video-error').hidden = true;
+  if (isHD && useMse) {
+    const hls = new Hls({startPosition:start, maxBufferLength:14, maxMaxBufferLength:22, backBufferLength:10});
+    stream = hls;
+    hls.on(Hls.Events.ERROR, (_,report)=>{
+      if (stream===hls && report.fatal) playableFallback();
+    });
+    hls.loadSource(item.stream);
+    hls.attachMedia(video);
+  } else {
+    video.src = isHD ? item.stream : item.media;
+    video.load();
+  }
+  if (resume) video.play().catch(()=>{});
+}
+function playableFallback(){
+  if (!isHD || !currentItem?.stream) return;
+  switchSource(false, video.currentTime || requestedStart, !video.paused, '原画加载失败，已切换到流畅版。');
+}
+function chooseQuality(high){
+  if (isHD !== high && currentItem?.stream) {
+    switchSource(high, video.readyState ? video.currentTime : requestedStart, !video.paused);
+  }
+}
+hdButton.onclick = () => chooseQuality(true);
+lightButton.onclick = () => chooseQuality(false);
 function openWork(id, start = 0, playNow = true) {
   if(!catalog){pendingPlay={id,start};return;}
   const item = catalog?.items.find(i=>i.id===id);if(!item)return;
@@ -44,11 +93,13 @@ function openWork(id, start = 0, playNow = true) {
     `<button type="button" class="text-button" data-work="${escapeHTML(item.related.id)}">${escapeHTML(item.related.label)}</button>`);
   $('#video-error').hidden=true;
   dialog.classList.toggle('portrait',item.height>item.width);
-  video.pause();video.poster=item.poster;video.src=moment?.media??item.media;video.load();
+  currentItem = moment ? {...item,media:moment.media,stream:null} : item;
+  video.poster=item.poster;
+  switchSource(true,requestedStart,playNow);
   if(!dialog.open)dialog.showModal();
   document.body.classList.add('modal-open');
   dialog.scrollTop=0;$('.player-info').scrollTop=0;
-  if(playNow)video.play().catch(()=>{});
+
   $('#close-player').focus({preventScroll:true});
 }
 function closePlayer(){if(dialog.open)dialog.close();}
@@ -86,10 +137,15 @@ document.querySelectorAll('[data-ink]').forEach(btn=>btn.addEventListener('click
 }));
 dialog.addEventListener('close',()=>{
   if(location.hash.startsWith('#watch-'))history.replaceState(null,'',location.pathname+location.search);
+  currentItem=null;isHD=false;detachStream();
   requestedStart=0;video.pause();video.removeAttribute('src');video.load();document.body.classList.remove('modal-open');previousFocus?.focus({preventScroll:true});});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const box=dialog.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)closePlayer();}});
 $('#close-player').addEventListener('click',closePlayer);
-video.addEventListener('error',()=>{if(video.getAttribute('src'))$('#video-error').hidden=false;});
+video.addEventListener('error',()=>{
+  if(!currentItem || !video.error)return;
+  if(isHD)playableFallback();
+  else $('#video-error').hidden=false;
+});
 video.addEventListener('loadedmetadata',()=>{if(requestedStart>0&&Number.isFinite(video.duration)){video.currentTime=Math.min(requestedStart,Math.max(0,video.duration-.1));}});
 document.addEventListener('click',e=>{
   const anchor=e.target.closest('a[href^="#"]');if(anchor)revealEvidence(anchor.hash);
@@ -97,7 +153,7 @@ document.addEventListener('click',e=>{
   const filter=e.target.closest('[data-filter]');if(filter){activeFilter=filter.dataset.filter;renderWorks();}
 });
 async function init(){
-  const response=await fetch('./catalog.json?v=screening-1214');
+  const response=await fetch('./catalog.json?v=hd-1214a');
   if(!response.ok)throw new Error(`Catalog: ${response.status}`);
   catalog=await response.json();
   $('#case-code').textContent=catalog.caseCode;

@@ -5,18 +5,19 @@
   <meta name="robots" content="noindex, nofollow"><meta name="description" content="nagi / namgnal 的视频创作作品集：《红尘客栈·归心》水墨动画、《僵王博士战》音乐可视化、《Rush E》虚拟钢琴、知识动画与生成式 AI 视频。">
   <title>nagi · 视频创作与 Vibe Coding</title>
   <meta property="og:title" content="nagi · 视频创作与 Vibe Coding"><meta property="og:description" content="音乐可视化、程序动画与生成式 AI 视频。查看代表作、真实制作过程和可复用工作流。"><meta property="og:type" content="website">
-  <meta property="og:url" content="https://namgnal.github.io/video-portfolio/"><meta property="og:image" content="https://namgnal.github.io/video-portfolio/assets/guixin.jpg">
+  <meta property="og:url" content="https://namgnal.github.io/video-portfolio/"><meta property="og:image" content="https://namgnal.github.io/video-portfolio/assets/boss.jpg">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./retrospective.css">
-  <link rel="stylesheet" href="./screening.css?v=1214">
-  <link rel="preload" as="fetch" href="./catalog.json?v=screening-1214" crossorigin>
-  <script src="./app.js?v=screening-1214" defer></script>
+  <link rel="stylesheet" href="./screening.css?v=hd1214a">
+  <link rel="preload" as="fetch" href="./catalog.json?v=hd-1214a" crossorigin>
+  <script src="./vendor/hls.light.1.7.5.min.js" defer></script>
+  <script src="./app.js?v=hd-1214a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#works">跳到作品</a>
 <header class="site-header"><div class="nav-shell">
   <a class="brand" href="#top" aria-label="nagi 作品集首页"><span class="brand-mark" aria-hidden="true">n</span><span>nagi <small>/ namgnal</small></span></a>
-  <nav aria-label="主导航"><a href="#works">作品</a><a href="#guixin">水墨对照</a><a href="#case-study">主案例</a><a href="#workflow">工作流</a><a href="#ai-films">AI 影像</a></nav>
+  <nav aria-label="主导航"><a href="#works">作品</a><a href="#case-study">主案例</a><a href="#guixin">水墨对照</a><a href="#workflow">工作流</a><a href="#ai-films">AI 影像</a></nav>
   <span class="preview-label">nagi　/　作品集</span>
 </div></header>
 <main id="top">
@@ -29,34 +30,21 @@
       <div class="account-block"><span>我的创作账号</span><div class="account-links" data-accounts></div></div>
     </div>
     <div class="hero-screen">
-      <button class="hero-feature" type="button" data-work="guixin" aria-label="播放红尘客栈·归心完整音乐动画">
-        <img src="./assets/guixin.jpg" alt="红梅与落日下，青衣与红衣两人隔水相望" fetchpriority="high" width="1600" height="900">
+      <button class="hero-feature" type="button" data-work="boss" aria-label="播放代表作僵王博士战">
+        <img src="./assets/boss.jpg" alt="植物乐队在屋顶随音乐演奏" fetchpriority="high">
         <span class="hero-shade"></span><span class="play-disc" aria-hidden="true"></span>
-        <span class="feature-caption"><span>新作 · 水墨动画</span><strong>红尘客栈 · 归心</strong><span>GPT-6.3　 /　 04:34</span></span>
+        <span class="feature-caption"><span>已发布代表作</span><strong>僵王博士战</strong><span>音乐拆解 · 植物乐队</span></span>
         <span class="watch-label">播放全片</span>
       </button>
       <div class="film-strip" aria-label="播放其他代表作品">
-        <button data-work="boss"><img src="./assets/boss.jpg" alt="屋顶植物乐队"><span>僵王博士战</span></button>
+        <button data-work="guixin"><img src="./assets/guixin.jpg" alt="红梅与落日下，青衣与红衣两人隔水相望"><span>红尘客栈 · 归心</span></button>
         <button data-work="rush-e"><img src="./assets/rush-e.jpg" alt="超现实多手虚拟钢琴"><span>Rush E</span></button>
         <button data-work="recommendation"><img src="./assets/recommendation.jpg" alt="知识动画中的人物"><span>推荐算法</span></button>
       </div>
     </div>
   </section>
-  <section class="wrap ink-study" id="guixin" aria-labelledby="ink-title">
-    <div class="section-heading">
-      <div><p class="eyebrow">红尘客栈 · 归心　 /　 两版同帧对照</p><h2 id="ink-title">雨里的手，灯下的发丝</h2></div>
-      <div class="ink-switch" role="group" aria-label="选择比对镜头">
-        <button type="button" data-ink="180" aria-pressed="true">03:00　雨中伸手</button>
-        <button type="button" data-ink="148" aria-pressed="false">02:28　灯下侧影</button>
-      </div>
-    </div>
-    <div class="ink-pair">
-      <figure><img id="ink-old" src="./assets/guixin-180-draft.jpg" width="960" height="540" alt="初版，雨中伸手"><figcaption>初版</figcaption></figure>
-      <figure><img id="ink-new" src="./assets/guixin-180-final.jpg" width="960" height="540" alt="修订版，雨中伸手"><figcaption>修订版</figcaption></figure>
-    </div>
-    <div class="ink-note"><p id="ink-copy" aria-live="polite">初版里，左手拇指像从掌心长了出来。我把手指和关节的连接问题反馈给 GPT-6.3。修订后，左手掌心向上摊开，右手指尖垂下，两只手之间的距离也更容易看清了。</p>
-    <button type="button" id="ink-play" class="button quiet" data-work="guixin" data-start="177">从 02:57 看动作</button></div>
-  </section>
+  <div class="public-proof wrap"><p>一部公开作品的真实反馈 <span>《僵王博士战》</span></p><div><strong>149.9万</strong><span>双平台累计播放</span></div><div><strong>6.6万</strong><span>累计点赞</span></div><small class="platform-breakdown"><span>抖音：105.6万播放 · 5.3万赞</span><span>B站：44.3万播放 · 1.3万赞</span><span>截至 2026.12.04 · 抖音与B站合计</span></small></div>
+
   <section class="works-section wrap" id="works" aria-labelledby="works-title">
     <div class="section-heading"><div><p class="eyebrow">音乐 · 知识 · 叙事</p><h2 id="works-title">视频作品</h2></div><p>点开画面看成片。<br>《归心》和《Rush E》可直接跳到重点镜头。</p></div>
     <div class="filter-bar" role="group" aria-label="按创作形式筛选">
@@ -69,8 +57,6 @@
     <div class="work-grid" id="work-grid"></div>
     <details class="public-archive"><summary>更多已发布的 PVZ 系列作品 <span>抖音 / B站原视频</span></summary><div id="archive-links" class="archive-grid"></div></details>
   </section>
-
-  <div class="public-proof wrap"><p>一部公开作品的真实反馈 <span>《僵王博士战》</span></p><div><strong>149.9万</strong><span>双平台累计播放</span></div><div><strong>6.6万</strong><span>累计点赞</span></div><small class="platform-breakdown"><span>抖音：105.6万播放 · 5.3万赞</span><span>B站：44.3万播放 · 1.3万赞</span><span>截至 2026.12.04 · 抖音与B站合计</span></small></div>
 
   <section class="case-study wrap" id="case-study" aria-labelledby="case-title">
     <div class="section-heading"><div><p class="eyebrow">主案例 · VIBE CODING 的完整实践</p><h2 id="case-title">僵王博士战：把创作理解<br>写进任务、代码与工作流。</h2></div><p>从音乐与剧情设计，到程序实现与交付。<br>具体判断、真实工程与视频结果对应呈现。</p></div>
@@ -151,6 +137,21 @@ V.GRID=[(center(row,col),root_y(row)) for row in [3,4] for col in [11,12,13]]</c
     </div><p class="source-caption">依据实际项目整理为任务与评价示例；每项都有具体观察对象和证据入口，具体标准随创作目标与素材调整。</p></div>
     <p class="case-source-note">过程材料来自本人实际工程与制作记录；任务说明、反馈及检查项为整理表述，代码为原文件节选。原曲与游戏原生素材为既有内容，本人承担创作设计、AI 编码协作、迭代和交付。</p>
   </section>
+  <section class="wrap ink-study" id="guixin" aria-labelledby="ink-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">红尘客栈 · 归心　 /　 两版同帧对照</p><h2 id="ink-title">雨里的手，灯下的发丝</h2></div>
+      <div class="ink-switch" role="group" aria-label="选择比对镜头">
+        <button type="button" data-ink="180" aria-pressed="true">03:00　雨中伸手</button>
+        <button type="button" data-ink="148" aria-pressed="false">02:28　灯下侧影</button>
+      </div>
+    </div>
+    <div class="ink-pair">
+      <figure><img id="ink-old" src="./assets/guixin-180-draft.jpg" width="960" height="540" alt="初版，雨中伸手"><figcaption>初版</figcaption></figure>
+      <figure><img id="ink-new" src="./assets/guixin-180-final.jpg" width="960" height="540" alt="修订版，雨中伸手"><figcaption>修订版</figcaption></figure>
+    </div>
+    <div class="ink-note"><p id="ink-copy" aria-live="polite">初版里，左手拇指像从掌心长了出来。我把手指和关节的连接问题反馈给 GPT-6.3。修订后，左手掌心向上摊开，右手指尖垂下，两只手之间的距离也更容易看清了。</p>
+    <button type="button" id="ink-play" class="button quiet" data-work="guixin" data-start="177">从 02:57 看动作</button></div>
+  </section>
   <details class="secondary-case wrap"><summary>补充案例：白天草坪的动作方案取舍 <span>从探索小样到公开成片</span></summary>
   <section class="case-study" id="grasswalk-case" aria-labelledby="grass-case-title">
     <div class="section-heading"><div><p class="eyebrow">补充案例 · 动作方案取舍</p><h2 id="grass-case-title">白天草坪：任务、迭代与成片。</h2></div><p>从具体要求，到动作小样，再到公开作品。</p></div>
@@ -210,7 +211,13 @@ V.GRID=[(center(row,col),root_y(row)) for row in [3,4] for col in [11,12,13]]</c
 <dialog id="player-dialog" aria-labelledby="player-title">
   <div class="dialog-top"><div><span id="player-category"></span><h2 id="player-title"></h2></div><button class="close-button" id="close-player" aria-label="关闭播放器">关闭 <span aria-hidden="true">×</span></button></div>
   <div class="player-layout"><div class="video-stage"><video id="video-player" controls playsinline preload="metadata"></video><p id="video-error" hidden>视频暂时无法读取，请关闭后重试。</p></div>
-  <div class="player-info"><div class="player-status"><span id="player-status"></span><span id="player-duration"></span></div><div class="cue-list" id="player-cues" aria-label="跳至视频段落"></div><p id="player-description"></p><h3>我的创作与承担</h3><p id="player-role"></p><div class="tags" id="player-tags"></div><div class="platform-links" id="player-links"></div></div></div>
+  <div class="player-info"><div class="player-status"><span id="player-status"></span><span id="player-duration"></span></div><div id="quality" hidden>
+      <div role="group" aria-label="选择播放画质" class="quality-row">
+        <button id="quality-hd" type="button" aria-pressed="true">原画 1080p60</button>
+        <button id="quality-light" type="button" aria-pressed="false">流畅 720p60</button>
+      </div>
+      <span id="quality-notice" role="status"></span>
+    </div><div class="cue-list" id="player-cues" aria-label="跳至视频段落"></div><p id="player-description"></p><h3>我的创作与承担</h3><p id="player-role"></p><div class="tags" id="player-tags"></div><div class="platform-links" id="player-links"></div></div></div>
 </dialog>
 <div id="page-error" class="page-error" hidden>作品暂时没有加载成功，请刷新页面重试。</div>
 </body>
